@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brillmont & Meralie — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text:#222;
+  --muted:#6b6b6b;
+  --brand:#3d4c40;    /* ✅ entourage green */
+  --brand-2:#2d3830;  /* ✅ darker entourage green */
+  --card:#ffffffee;
+  --accent:#f5f1e9;  /* lighter beige */
+}
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html {scroll-behavior:smooth;}
+body {
+  margin:0;
+  font-family:"Cormorant Garamond",serif;
+  color:var(--text);
+  background:url("bg6.jpg") no-repeat center center fixed;
+  background-size:cover;
+  line-height:1.6;
+  position:relative;
+}
+ul {list-style:none;padding-left:0;margin-left:0;}
+/* Header */
+header {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  background:url("8.jpg") no-repeat center center/cover;
+  text-align:center;
+  padding:40px 20px;
+  position:relative;
+}
+header::before {
+  content:"";
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.35);
+  z-index:0;
+}
+header .brand,header nav,header .countdown-container {position:relative;z-index:1;}
+.brand {
+  font-family:"Great Vibes",cursive;
+  font-size:64px;
+  color:#fff;
+  margin-bottom:20px;
+  text-shadow:2px 2px 6px rgba(0,0,0,0.7);
+}
+/* Countdown */
+.countdown-container {
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;
+}
+.countdown-box {
+  background:rgba(255,255,255,0.85);
+  padding:16px 12px;
+  border-radius:12px;
+  border:1px solid #0001;
+  text-align:center;
+  min-width:60px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.countdown-box span {
+  display:block;
+  font-size:24px;
+  font-weight:700;
+  color:var(--brand);
+}
+.countdown-box small {display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+/* Gallery scroll */
+.photo-scroll {display:flex;gap:15px;overflow-x:auto;padding:20px;scroll-snap-type:x mandatory;}
+.photo-scroll img {height:250px;border-radius:10px;flex-shrink:0;scroll-snap-align:center;cursor:pointer;transition:transform 0.3s;}
+.photo-scroll img:hover {transform:scale(1.05);}
+.photo-scroll::-webkit-scrollbar{display:none;}
+/* Nav */
+nav {
+  display:flex;flex-direction:row;gap:28px;justify-content:center;flex-wrap:wrap;
+}
+nav a {
+  text-decoration:none;color:#fff;font-weight:600;
+  font-family:"Playfair Display",serif;font-size:20px;
+  text-shadow:1px 1px 4px rgba(0,0,0,0.7);
+  transition:color 0.4s ease,opacity 0.4s ease,transform 0.2s ease;
+}
+nav a:hover{color:var(--brand);opacity:0.85;}
+nav a:active{opacity:0.6;transform:scale(0.92);}
+/* Sections */
+section{padding:64px 20px;}
+.shell{max-width:900px;margin:auto;}
+h1{font-family:"Great Vibes", cursive;}
+h2{font-family:"Playfair Display",serif;}
+h1{font-size:40px;margin-bottom:10px;text-align:center;color:var(--brand-2);}
+h2{margin-top:32px;font-size:26px;color:var(--brand);text-align:center;}
+.card {
+  background:var(--accent);
+  padding:22px;
+  border-radius:16px;
+  border:1px solid #0001;
+  margin-bottom:24px;
+  line-height:1.5;
+  text-align:center;
+  color:#3d4c40;
+}
+a.btn {
+  display:inline-block;padding:12px 20px;margin:8px 0;
+  background:var(--brand);color:#fff!important;
+  text-decoration:none;border-radius:8px;font-family:"Playfair Display",serif;
+  font-weight:600;transition:0.3s ease;
+}
+a.btn:hover{background:var(--brand-2);}
+footer{padding:40px 20px 80px;text-align:center;color:var(--muted);font-family:"Cormorant Garamond",serif;font-size:15px;}
+/* What to Wear */
+#wear .attire-illustration img {
+  max-width:280px;width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;
+}
+.color-palette {display:flex;justify-content:center;gap:12px;margin-top:20px;}
+.color-palette span {
+  width:36px;height:36px;border-radius:50%;display:inline-block;
+  border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+/* Date line */
+.date-container{text-align:center;}
+.date-line {
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  font-size:1.2rem;text-transform:uppercase;letter-spacing:2px;color:white;
+}
+.date-line .day{font-size:3rem;font-weight:bold;margin:0 0.5rem;}
+.divider{color:white;}
+.line {height:1px;background:#ccc;margin:0.5rem auto;width:100%;max-width:600px;}
+/* Entourage */
+.entourage-subheading {
+  font-size:16px;text-align:center;text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:10px;color:var(--brand);
+}
+.entourage-heading {
+  font-size:48px;text-align:center;text-transform:uppercase;letter-spacing:2px;
+  color:var(--brand);margin-bottom:10px;
+}
+.entourage-divider {
+  text-align:center;font-size:20px;color:var(--brand);margin:16px 0 40px 0;
+}
+.entourage-divider::before,.entourage-divider::after {
+  content:'~~~~~';display:inline-block;margin:0 10px;color:var(--brand);
+}
+.section-title {
+  font-size:22px;font-weight:bold;margin-top:40px;margin-bottom:10px;
+  text-align:center;text-transform:uppercase;letter-spacing:1px;color:var(--brand-2);
+}
+.sponsors {display:flex;justify-content:space-around;flex-wrap:wrap;text-align:center;}
+.sponsor-group {flex:1 1 45%;margin:10px;}
+.sponsor-group h3 {font-size:16px;margin-bottom:5px;text-transform:uppercase;color:var(--brand);}
+.sponsor-group p {margin:4px 0;}
+.pair-group {text-align:center;margin-top:30px;}
+.pair-group h2 {font-size:20px;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;color:var(--brand);}
+.pair-group p {font-size:16px;margin:2px 0;color:var(--brand-2);}
+@media(max-width:768px){
+ .brand{font-size:44px;margin-bottom:16px;}
+ nav{gap:18px;}
+ h1{font-size:30px;}
+ h2{font-size:22px;}
+}
+
+/* Venue Row Layout */
+.venue-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.venue-card img {
+  width: 100%;
+  height: 280px;          /* ✅ fixed equal height */
+  object-fit: cover;      /* ✅ keeps aspect ratio, crops if needed */
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+}
+
+
+.venue-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.venue-card h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: var(--brand);
+}
+
+.venue-card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: var(--brand-2);
+}
+
+.venue-card p {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* RSVP Card (slightly smaller than before) */
+#rsvp .card {
+  max-width: 720px;   /* smaller than 1000px, but still centered */
+  padding: 28px;      /* less padding */
+  font-size: 16px;    /* match other cards */
+  margin: 0 auto 24px auto; /* keep it centered */
+}
+#rsvp input,
+#rsvp select {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+#rsvp button.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* =========================
+   Venue Section (Same style as Gallery/Entourage/Wear/FAQ)
+   ========================= */
+.venue-row {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.venue-card {
+  flex: 1 1 45%;
+  text-align: center;
+  color: var(--brand-2);
+  padding: 10px;
+}
+
+.venue-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+}
+
+.venue-card img:hover {
+  transform: scale(1.03);
+}
+
+.venue-card h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.venue-card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: var(--brand-2);
+}
+
+.venue-card p {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.venue-card .btn {
+  margin-top: 8px;
+}
+
+/* Responsive: stack ceremony/reception on small screens */
+@media(max-width:768px) {
+  .venue-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .venue-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* =========================
+   Wedding Program Section
+   ========================= */
+#program .program {
+  background: var(--accent); /* same background as RSVP/FAQ */
+  padding: 40px 28px;
+  border-radius: 16px;
+  border: 1px solid #0001;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+#program h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 42px;
+  margin: 10px 0;
+  color: var(--brand-2);
+  text-align: center;
+}
+
+#program .date {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+#program .program-divider {
+  display: block;
+  margin: 15px auto 30px auto;
+  max-width: 180px;
+  opacity: 0.8;
+}
+
+#program .program-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#program .program-box {
+  background: #fff;               /* white cards inside */
+  color: var(--brand-2);          /* match text color */
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 140px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+}
+
+#program .program-box:hover {
+  transform: translateY(-5px);
+}
+
+#program .program-box .icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+#program .program-box strong {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 4px;
+  color: var(--brand);
+}
+
+#program .program-note {
+  font-size: 14px;
+  margin-top: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+
+
+
+/* =========================
+   ✅ Mobile Responsive Fixes
+   ========================= */
+@media(max-width:768px) {
+  header {padding:20px; height:auto; min-height:100vh;}
+  .brand {font-size:42px;}
+  nav {gap:14px;}
+  nav a {font-size:16px;}
+  h1 {font-size:30px;}
+  h2 {font-size:22px;}
+  iframe {height:220px;} /* video shorter on mobile */
+  .photo-scroll img {height:180px;} /* smaller gallery images */
+  .venue-row {flex-direction:column; gap:20px;}
+  .venue-card {flex:1 1 100%;}
+
+</style>
+</head>
+<body>
+<!-- Fullscreen Header -->
+<header>
+<div>
+<div class="brand">Brillmont &amp; Meralie</div>
+<div class="date-container">
+    <div class="line"></div>
+    <div class="date-line">
+      <div class="month">DECEMBER</div>
+      <span class="divider">|</span>
+      <div class="weekday">SATURDAY</div>
+      <span class="divider">|</span>
+      <div class="day">20</div>
+      <span class="divider">|</span>
+      <div class="year">2025</div>
+      <span class="divider">|</span>
+      <div class="time">3:00 PM</div>
+    </div>
+    <div class="line"></div>
+  </div>
+
+<!-- Countdown below names -->
+<div class="countdown-container" id="countdown">
+<div class="countdown-box"><span id="days">0</span><small>Days</small></div>
+<div class="countdown-box"><span id="hours">0</span><small>Hours</small></div>
+<div class="countdown-box"><span id="minutes">0</span><small>Minutes</small></div>
+<div class="countdown-box"><span id="seconds">0</span><small>Seconds</small></div>
+</div>
+</div>
+<!-- Nav at bottom center -->
+<nav>
+<a href="#gallery">Gallery</a>
+<a href="#rsvp">RSVP</a>
+<a href="#entourage">Entourage</a>
+<a href="#venue">Venue</a>
+<a href="#wear">What to Wear</a>
+<a href="#faq">FAQs</a>
+</nav>
+</header>
+
+<!-- ✅ New Gallery Section -->
+<section id="gallery" class="shell">
+<div class="card">
+<h1>Our Gallery</h1>
+༺♡༻༺♡༻༺♡༻
+
+<div class="gallery">
+</div>
+<p>Here are some of our favorite moments together ❤️</p>
+
+<div style="margin-top:20px;">
+<center><iframe width="100%" height="400" src="prenup.mp4"
+       title="Wedding Video" frameborder="0" allowfullscreen style="border-radius:12px;"></iframe></center>
+
+<!-- ✅ Horizontal Photo Row -->
+<div class="photo-scroll">
+<img src="moi.jpg" alt="Photo 1">
+<img src="moi2.jpg" alt="Photo 2">
+<img src="moi3.jpg" alt="Photo 3">
+<img src="5.jpg" alt="Photo 4">
+<img src="6.jpg" alt="Photo 4">
+<img src="7.jpg" alt="Photo 4">
+</div>
+
+
+<!-- RSVP Section -->
+<section id="rsvp" class="shell">
+  <div class="card"> <!-- ✅ Put everything inside the card -->
+    <h1>Are you coming? Please respond.</h1>
+༺♡༻༺♡༻༺♡༻
+    <div class="rsvp-info">
+      <strong>We have reserved seat(s) for you. Please reply on or before <strong>December 10, 2025</strong>.</strong>
+    </div>
+
+    <form id="rsvpForm">
+      <p>
+        <label>Your Name<br>
+          <input id="guestName" required>
+        </label>
+      </p>
+      <p>
+        <label>Email<br>
+          <input id="guestEmail" type="email" required>
+        </label>
+      </p>
+      <p>
+        <label>Attendance<br>
+          <select id="attendance" required>
+            <option value="">Select…</option>
+            <option>Happily Accepts</option>
+            <option>Regretfully Declines</option>
+          </select>
+        </label>
+      </p>
+      <p><button class="btn" type="submit">Send RSVP</button></p>
+    </form>
+
+    <div id="response" class="message"></div>
+  </div>
+</section>
+
+
+<section id="entourage" class="shell">
+  <div class="card"> <!-- ✅ Added card wrapper -->
+  <h1>The Entourage</h1>
+༺♡༻༺♡༻༺♡༻
+
+    <div class="section-title">Our Loving Parents</div>
+    <div class="pair-group">
+      <p>Mr. Winefredo Tampus</p>
+      <p>Mrs. Maria Erma Tampus</p>
+      <p>—</p>
+      <p>Mr. Alex Dutosme</p>
+      <p>Mrs. Mercy Dutosme</p>
+    </div>
+
+    <div class="section-title">Principal Sponsors</div>
+    <div class="sponsors">
+      <div class="sponsor-group">
+        <h3>Male Sponsors</h3>
+        <p>Mr. Ralston Velano</p>
+        <p>Mr. Frederick Rayco</p>
+        <p>Mr. Salvation Mercader</p>
+        <p>Mr. John Surban</p>
+        <p>Mr. Christopher Luzano</p>
+        <p>Mr. Danny Sagarino</p>
+        <p>Mr. Niño Dela Cruz</p>
+        <p>Mr. Edgardo Luzano</p>
+        <p>Mr. Allen Faulkner</p>
+        <p>Mr. </p>
+        <p>Mr. </p>
+      </div>
+      <div class="sponsor-group">
+        <h3>Female Sponsors</h3>
+        <p>Mrs. Efe Velano</p>
+        <p>Mrs. Juna Rayco</p>
+        <p>Mrs. Siony Mercader</p>
+        <p>Mrs. Jenny Surban</p>
+        <p>Mrs. Marichu Luzano</p>
+        <p>Mrs. Joji Sagarino</p>
+        <p>Mrs. Phoebe Dela Cruz</p>
+        <p>Mrs. Esmeralda Luzano</p>
+        <p>Mrs. Melodia Faulkner</p>
+        <p>Mrs. </p>
+        <p>Mrs. </p>
+      </div>
+    </div>
+
+    <div class="section-title">Secondary Sponsors</div>
+    <div class="sponsors">
+      <div class="sponsor-group">
+        <h3>Candle</h3>
+        <p>Mr. & Mrs. Joel Dihayco</p>
+      </div>
+      <div class="sponsor-group">
+        <h3>Veil</h3>
+        <p>Mr. & Mrs. Kenneth & Luzcille Jumadla</p>
+      </div>
+      <div class="sponsor-group">
+        <h3>Cord</h3>
+        <p>Mr. & Mrs. Niño Jan & Rosana Luzano</p>
+      </div>
+    </div>
+
+    <div class="pair-group">
+      <h2>Maid of Honor</h2>
+      <p>Micah Marie Dutosme</p>
+    </div>
+
+    <div class="pair-group">
+      <h2>Best Man</h2>
+      <p>John Martin Luzano</p>
+    </div>
+
+    <div class="pair-group">
+      <h2>Bridesmaids</h2>
+      <p>Zuleike Margarette Jayme</p>
+      <p>Precious Faith Jayme</p>
+      <p>Akiko Nogra</p>
+      <p>Wenna Fritz Tampus</p>
+      <p>Caselle Faith Luzano</p>
+      <p>Rheann Uriel Luzano</p>
+      <p>Jernalyn Luzano</p>
+    </div>
+
+    <div class="pair-group">
+      <h2>Groomsmen</h2>
+      <p>Psalm Zachariah Jayme</p>
+      <p>Joseph Lhee Villariasa</p>
+      <p>Joshua Torilla</p>
+      <p>Jay Sagarino</p>
+      <p>Vence Andre Luzano</p>
+      <p>Von Andrielle Luzano</p>
+      <p>TBD</p>
+    </div>
+
+    <div class="pair-group">
+      <h2>Flower Girls</h2>
+      <p>Nicole Christiana Fernandes</p>
+      <p>Chloe Christiana Fernandes</p>
+      <p>TBD</p>
+    </div>
+
+    <div class="section-title">Bearers</div>
+    <div class="sponsors">
+      <div class="sponsor-group">
+        <h3>Ring Bearer</h3>
+        <p>David Miles Jayme</p>
+      </div>
+      <div class="sponsor-group">
+        <h3>Bible Bearer</h3>
+        <p>Kyros Kyle Dutosme</p>
+      </div>
+      <div class="sponsor-group">
+        <h3>Coin Bearer</h3>
+        <p>TBD</p>
+      </div>
+    </div>
+  </div> <!-- ✅ end card -->
+</section>
+
+<!-- Wedding Program Section -->
+<section id="program" class="shell">
+  <div class="program">
+    <div class="date">December 20, 2025</div>
+    <h1>Wedding Program</h1>
+     ༺♡༻༺♡༻༺♡༻
+    <div class="program-row">
+      <div class="program-box">
+        <span class="icon">⏰</span>
+        <strong>2:30 PM</strong>
+        Assembly
+      </div>
+      <div class="program-box">
+        <span class="icon">⛪</span>
+        <strong>3:00 PM</strong>
+        Ceremony
+      </div>
+      <div class="program-box">
+        <span class="icon">📷</span>
+        <strong>4:00 PM</strong>
+        Photos
+      </div>
+      <div class="program-box">
+        <span class="icon">📍</span> 
+        <strong>5:00 PM</strong>
+        Reception
+      </div>
+      <div class="program-box">
+        <span class="icon">🍽️</span>
+        <strong>6:00 PM</strong>
+         Dinner & Toasts
+      </div>
+      <div class="program-box">
+        <span class="icon">🥂</span>
+        <strong>8:00 PM</strong>
+        Party-party!
+      </div>
+    </div>
+
+    <div class="program-note">
+      We will start the program promptly on the scheduled timeline,  
+      so we kindly ask that you arrive on time or even a little early.  
+      Your punctuality is greatly appreciated. 💕
+    </div>
+  </div>
+</section>
+
+
+<!-- Venue Section -->
+<section id="venue" class="shell">
+  <div class="card">
+    <h1>Venue</h1>
+    <div style="text-align:center; font-size:18px; color:var(--brand-2); margin-bottom:20px;">
+   ༺♡༻༺♡༻༺♡༻
+    </div>
+    <div class="venue-row">
+      <div class="venue-card">
+        <img src="hfp.jpg" alt="Holy Family Church">
+        <h2>Ceremony</h2>
+        <h3>Holy Family Church</h3>
+        <p>Maguikay, Mandaue City</p>
+        <a class="btn" href="https://maps.google.com/?q=Holy+Family+Church+Maguikay+Mandaue+City" target="_blank">View Map</a>
+      </div>
+      <div class="venue-card">
+        <img src="venue.jpg" alt="Paradise Garden Events Pavilion">
+        <h2>Reception</h2>
+        <h3>Paradise Garden Events Pavilion</h3>
+        <p>H. Abellana St., Jagobiao, Mandaue City</p>
+        <a class="btn" href="https://maps.google.com/?q=Paradise+Garden+Events+Pavilion+Jagobiao+Mandaue+City" target="_blank">View Map</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What to Wear Section -->
+<section id="wear" class="shell">
+  <div class="card"> <!-- ✅ Now everything is inside the card -->
+    <h1>What to Wear</h1>
+༺♡༻༺♡༻༺♡༻
+    <p><strong>Gentlemen:</strong> Barong or Polo with Black Pants</p>
+    <p><strong>Ladies:</strong> Gown or Dress</p>
+    <p><strong>Guests:</strong> Semi-Formal</p>
+    <p>We’d love to see you in these colors: Nude or any Neutral Colors</p>
+    <div class="attire-illustration">
+      <img src="https://static.vecteezy.com/system/resources/previews/014/945/842/non_2x/beautiful-bohemian-casual-bride-and-groom-wedding-couple-with-bride-maid-and-groomsman-cartoon-flat-sytle-vector.jpg" alt="Couple in Barong and Gown" />
+    </div>
+    <div class="color-palette">
+      <span style="background:#d8c7c2"></span>
+      <span style="background:#b89484"></span>
+      <span style="background:#e2bda5"></span>
+      <span style="background:#d5a889"></span>
+      <span style="background:#f3e9e1"></span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs Section -->
+<section id="faq" class="shell">
+  <div class="card">
+    <h1>Frequently Asked Questions</h1>
+    ༺♡༻༺♡༻༺♡༻
+
+    <p><strong>CAN I BRING A DATE/PLUS-ONE WITH ME?</strong><br>
+    Unfortunately, no. We hope you understand that we can no longer accommodate those who are not on our guest list due to limited seats. Please respect our wishes as we're trying to keep our wedding an intimate celebration.</p>
+
+    <p><strong>WHAT TIME SHOULD I ARRIVE?</strong><br>
+    The ceremony will begin at 3:00 in the afternoon. Please arrive at least 15-30 minutes before the ceremony to park and find your seat.</p>
+
+    <p><strong>WHAT IF I'M LATE TO THE CEREMONY?</strong><br>
+    If you are late to the ceremony please DO NOT INTERRUPT, either watch from the distance, wait in your car, or go to the directed reception area. We ask that you do not take a seat as to avoid interrupting the ceremony.</p>
+
+    <p><strong>CAN WE TAKE PHOTOS OR VIDEOS DURING THE CEREMONY?</strong><br>
+    Our ceremony is unplugged and we aim to keep it solemn. All guests are requested to refrain from taking pictures/videos during the wedding ceremony.<br>
+    After we are announced as Husband and Wife, you are free to take shots. Most importantly, do not block the view of our hired professional photo and video team. We will be sure to share our ceremony photos as soon as we receive them.</p>
+
+    <p><strong>CAN WE SIT ANYWHERE AT THE RECEPTION?</strong><br>
+    NO. It took us a lot of effort and discussion to finish the seating arrangement which is planned for everyone's convenience and network preference. You will be seated along with your group of friends and family.</p>
+
+    <p><strong>WHAT TIME WILL THE FOODS AND DRINKS BE SERVED?</strong><br>
+    Appetizers and refreshments will start after the ceremony. Dinner is set to be served immediately after the couple's first dance. We also prepared some activities for you to enjoy during this period.</p>
+
+    <p><strong>DO YOU HAVE ANY PREFERENCE FOR WEDDING GIFTS?</strong><br>
+    As love is what this day is all about, your presence is something we couldn't celebrate without. We are truly grateful for your time and effort just to be with us. If you wish to give something, monetary blessings as we build our forever home would be very much appreciated.</p>
+
+    <p><strong>WHEN IS THE APPROPRIATE TIME TO LEAVE?</strong><br>
+    We aim to end the program at around 10:00 PM after the Same Day Edit video finishes playing. Please enjoy the celebration and don’t eat and run.</p>
+
+    <p><strong>DO WE REALLY NEED TO RSVP?</strong><br>
+    Yes. This will help us finalize the headcount for catering and seating arrangements. Please confirm by responding to our RSVP on this e-invitation home page. If you responded YES but can't come or NO but has a change of circumstances, please let us know ASAP.</p>
+
+    <p><strong>THIS IS A PRIVATE INVITATION</strong><br>
+    We ask you to keep this invitation private. Our wedding will be a small, intimate ceremony, and only those who are closest to us are expected to be in attendance. Please do not share this with anyone. Thank you.</p>
+  </div>
+</section>
+
+<footer>
+
+Made with love by Brillmont &amp; Meralie • #BrillmontAndMeralieNuptials
+</footer>
+<script>
+
+// Countdown
+
+const weddingDate = new Date("December 20, 2025 15:00:00").getTime();
+
+function animateUpdate(id, value){
+
+  const el = document.getElementById(id);
+
+  if(el.textContent != value){
+
+    el.classList.add('flip');
+
+    setTimeout(()=>{ el.textContent = value; el.classList.remove('flip'); }, 300);
+
+  }
+
+}
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+
+  const distance = weddingDate - now;
+
+  if(distance < 0){
+
+    ["days","hours","minutes","seconds"].forEach(id=>animateUpdate(id,0));
+
+    clearInterval(countdownInterval);
+
+    return;
+
+  }
+
+  const days = Math.floor(distance / (1000*60*60*24));
+
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+  const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+  animateUpdate("days", days);
+
+  animateUpdate("hours", hours);
+
+  animateUpdate("minutes", minutes);
+
+  animateUpdate("seconds", seconds);
+
+}
+
+const countdownInterval = setInterval(updateCountdown, 1000);
+
+updateCountdown();
+
+// RSVP Guest list validation
+
+const guestList = [
+
+"Brillmont Tampus","Meralie Dutosme","Mercy Dutosme","Alex Dutosme","EARL Anthony Dutosme","April Dutosme","Micah Marie Dutosme","Brylle Glen Garces","Jhan Eric Avenido","Jessica Dolaota","Kyros Kyle Dutosme","Emily Villariasa","Joseph Lhee Villariasa","Armando Villariasa","Gemma Jayme","Rogelio Jayme Sr.","Winstons Jayme","Mayee Jayme","David Miles Jayme","Precious Zane Jayme","Angeli Fernandes","Nicole Christiana Fernandes","Chloe Christiana Fernandes","Zuleika Margarette Jayme","Psalm Zachariah Jayme","Precious Faith Jayme","Vanessa Orande","Kenkem Orande","Ernesto Torilla","Eva Torilla","Joshua Torilla","Lita Dutosme","Glen Dutosme","Narciso Torilla","Leyte Torilla","Tita Dalumpines","Edgar Dalumpines","Rheajane Lobo","Princess Roldan","Clive Ortiz","Efe Velano","Ralston Velano","Juna Rayco","Frederick Rayco","Salvation Mercader","Siony Mercader","John Surban","Jenny Surban","Akiko Nogra","Marielyn Dumasig","Ma. Lirio Lladas","Teofanes Comelang","Monaliza Flores","Almer Inot","Alesia Kate Orande","Elizabeth Buntol","Jocelyn Adag","Dariel Cataos","Maria Erma Tampus","Wenna Fritz Tampus","Jhon Carl Tampus","Alice Luzano","Agnes Dilao","Bart Dilao","Agnes Dilao","Caselle Faith Dilao","Danny Sagarino","Jay Sagarino","Apple Apao","Justine Apao","Joda Bay Baluyot","Dandreb Baluyot","Christopher Luzano","Marichu Luzano","Vince Luzano","Von Luzano","Rosana Luzano","Rheann Luzano","Mary Janice Luzano","Tita Luzano","Phoebe Dela Cruz","Niño Dela Cruz","Edgardo Luzano","Esmeralda Luzano","Ella Joyce Luzano","Gerardo Luzano","Jerson Luzano","Rhyse Luzano","Sherwin Luzano","Keshia Luzano","John Martin Luzano","Maricar Calimot","Sheila Mae Tampu","Sheine Tampus","Wilson Tampus","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
+
+
+
+];
+
+// RSVP form submit
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("guestName").value.trim();
+  const email = document.getElementById("guestEmail").value.trim();
+  const attendance = document.getElementById("attendance").value;
+  const response = document.getElementById("response");
+  if (guestList.includes(name)) {
+      fetch("https://script.google.com/macros/s/AKfycbyNusLUJrhWV8Y9PLjRlosY3Ol9dSa5B80PpKzmGGzEC17ZXFATUg-z3GCbaNbaBkoBqQ/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, attendance })
+      });
+      response.textContent = `Thank you, ${name}! Your RSVP has been recorded. A confirmation email has been sent to ${email}.`;
+      response.className = "message success";
+      document.getElementById("rsvpForm").reset();
+  } else {
+      response.textContent = `Sorry, ${name}, you are not on the guest list.`;
+      response.className = "message error";
+  }
+});
+ 
+
+
+</script>
+</body>
+</html>
+ 
